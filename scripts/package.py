@@ -84,8 +84,8 @@ if [[ "$(/usr/bin/uname -m)" != arm64 ]]; then
   echo 'This build requires Apple Silicon. Use a native terminal, not Rosetta.' >&2; exit 1
 fi
 os_version="$(/usr/bin/sw_vers -productVersion)"
-if (( ${os_version%%.*} < 27 )); then
-  echo 'This build requires macOS 27 or later.' >&2; exit 1
+if (( ${os_version%%.*} < ''' + minimum.split('.')[0] + ''' )); then
+  echo 'This build requires macOS ''' + minimum + ''' or later.' >&2; exit 1
 fi
 if [[ "${1:-}" == --check ]]; then
   echo 'PASS: package checksum and system requirements. No installation performed.'
@@ -142,10 +142,17 @@ PKG를 따로 받은 경우에는 명령의 경로를 다운로드한 파일 경
 
 설치 위치: /Applications/여백.app
 업데이트 전 여백 앱을 종료하세요. 이전 앱을 교체하며 사용자 문서/설정은 삭제하지 않습니다.
-sudo는 설치에만 사용합니다. 앱을 sudo로 실행하지 마세요.
+앱을 sudo로 실행하지 마세요. 일반 조사에서는 관리자 인증을 요구하지 않습니다.
+잔여 파일 화면에서는 사용할 앱이 없는지 확인한 뒤 정리할 경로만 직접 선택하세요.
+저장 공간에서 시스템 용량 확인을 선택하면 Mac 인증 후 시스템 폴더 여섯 곳의 용량을 읽습니다.
+읽지 못한 위치와 원인을 알 수 없는 차이는 정리 대상에서 제외됩니다.
+터미널의 선택 기능 --storage-audit --system은 sudo로 시스템 폴더 세 곳을 비교합니다.
 sudo 설치는 개발자 서명·Apple 공증이나 첫 실행 허용을 대신하지 않습니다.
 전체 디스크 접근 권한도 부여하지 않습니다.
-보호 폴더 조사에는 설치된 여백 앱의 전체 조사 설정 안내를 따라주세요.
+앱을 열면 모드 선택 없이 전체 조사 범위를 자동으로 확인합니다.
+개인 폴더까지 읽으려면 시스템 설정 → 개인정보 보호 및 보안 → 전체 디스크 접근 권한에서
+설치된 여백 앱을 허용하고 재실행하세요. 업데이트 후 재승인이 필요할 수 있습니다. 설치 프로그램이 이 권한을 자동으로 켤 수는 없습니다.
+접근이 막힌 경로만 건너뛰며, 재조사를 누르면 다시 확인합니다.
 
 이 패키지는 수동 설치 시험판입니다. Developer ID 서명과 Apple 공증을 하지 않았습니다.
 다른 Mac에서 다운로드해 열면 보안 경고 또는 실행 차단이 발생할 수 있습니다.

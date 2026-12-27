@@ -10,7 +10,7 @@ cp "$project/resources/Info.plist" "$app/Contents/Info.plist"
 cp "$project/resources/Yeobaek.icns" "$app/Contents/Resources/Yeobaek.icns"
 xcrun swiftc -parse-as-library -O -target arm64-apple-macos27.0 \
   -module-cache-path "$project/.build/module-cache" \
-  "$project/src/SpaceModel.swift" "$project/src/YeobaekApp.swift" \
+  "$project/src/SpaceModel.swift" "$project/src/Cleanup.swift" "$project/src/Remnants.swift" "$project/src/StorageAudit.swift" "$project/src/SpaceAccounting.swift" "$project/src/YeobaekApp.swift" \
   -o "$app/Contents/MacOS/Space" -framework SwiftUI -framework AppKit
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"

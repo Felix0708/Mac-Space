@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(prefix='verify-',dir=project/'.build') as direc
  mounted.mkdir()
  subprocess.run(['/usr/sbin/pkgutil','--expand-full',str(out/(prefix+'.pkg')),str(expanded)],check=True)
  subprocess.run(['/usr/bin/hdiutil','verify',str(out/(prefix+'.dmg'))],check=True)
- subprocess.run(['/usr/bin/hdiutil','attach','-readonly','-nobrowse','-mountpoint',str(mounted),str(out/(prefix+'.dmg'))],check=True)
+ subprocess.run(['/usr/sbin/diskutil','image','attach','--readOnly','--nobrowse','--mountPoint',str(mounted),str(out/(prefix+'.dmg'))],check=True)
  try:
   apps=list(expanded.glob('**/Payload/Applications/*.app'))
   assert len(apps)==1
@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix='verify-',dir=project/'.build') as direc
  finally:
   # macOS can briefly hold a newly inspected volume open.
   for attempt in range(3):
-   result=subprocess.run(["/usr/bin/hdiutil","detach",str(mounted)])
+   result=subprocess.run(["/usr/sbin/diskutil","eject",str(mounted)])
    if result.returncode==0:
     break
    if attempt==2:
