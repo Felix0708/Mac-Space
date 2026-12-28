@@ -20,7 +20,7 @@
 
 | 항목 | 현재 배포 파일 기준 |
 | --- | --- |
-| 버전 | 0.5.0 · 빌드 15 (로컬 수정본) |
+| 버전 | 0.5.0 · 빌드 15 |
 | 운영체제 | macOS 27.0 이상 |
 | 프로세서 | Apple Silicon · M1 이상 |
 | 설치 위치 | `/Applications/여백.app` |
@@ -30,7 +30,7 @@ Intel Mac용 빌드는 제공하지 않습니다. 다른 Mac과 여러 macOS 버
 
 ## 설치
 
-공개된 설치 파일은 [GitHub Releases](https://github.com/Felix0708/Mac-Space/releases)에서 받습니다. 누구나 로그인 없이 다운로드할 수 있습니다. 이 로컬 수정본 0.5.0은 아직 GitHub Releases에 게시하지 않았습니다. 소스에서 직접 생성한 설치 파일은 `dist/`에 저장되며 Git에는 포함하지 않습니다.
+공개된 설치 파일은 [GitHub Releases](https://github.com/Felix0708/Mac-Space/releases)에서 받습니다. 누구나 로그인 없이 다운로드할 수 있습니다. 소스에서 직접 생성한 설치 파일은 `dist/`에 저장되며 Git에는 포함하지 않습니다.
 
 **Apple 개발자 계정 없이 설치할 수 있는 시험판입니다.** Developer ID 서명·Apple 공증을 받지 않았으므로, 첫 실행이 차단되면 아래의 macOS 수동 허용 절차가 필요할 수 있습니다. 일반 설치는 DMG 방식을 권장합니다.
 
